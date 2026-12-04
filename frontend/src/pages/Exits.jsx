@@ -17,11 +17,12 @@ function Exits() {
     const { user } = useContext(AuthContext)
     const isApproved = user && (user.status === 'user' || user.status === 'admin')
     const isLoggedIn = !!user
-   
+
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500">
             <Header title="Dropzones & Exits" showBackButton={false} />
-           
+            
             <div className="flex-1 p-4 pb-20 max-w-md mx-auto w-full">
                 {isLoggedIn && (
                     <div style={T.tabBar}>

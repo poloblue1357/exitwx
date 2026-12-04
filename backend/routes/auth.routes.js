@@ -50,7 +50,7 @@ router.post("/register", async (req, res) => {
             email: validatedData.email,
             username: validatedData.username,
             password: validatedData.password,
-            referredBy: validatedData.referredBy || null
+            referredBy: validatedData.referredBy || null,
         });
 
         const savedUser = await newUser.save();
@@ -64,7 +64,8 @@ router.post("/register", async (req, res) => {
                 firstName: savedUser.firstName,
                 lastName: savedUser.lastName,
                 email: savedUser.email,
-                username: savedUser.username
+                username: savedUser.username,
+                status: savedUser.status
             }
         });
     } catch (error) {
@@ -115,7 +116,8 @@ router.post("/login", async (req, res) => {
                 firstName: user.firstName,
                 lastName: user.lastName,
                 email: user.email,
-                username: user.username
+                username: user.username,
+                status: user.status
             }
         });
     } catch (error) {

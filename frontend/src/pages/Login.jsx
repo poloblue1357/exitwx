@@ -13,7 +13,7 @@ const T = {
     textSec:    { color: "rgba(235,235,245,0.7)" },
 };
 
-function FormInput({ label, type = "text", name, placeholder, value, onChange, error, onFocus, onBlur, focused }) {
+function FormInput({ autoComplete, label, type = "text", name, placeholder, value, onChange, error, onFocus, onBlur, focused }) {
     const style = { 
         ...T.input, 
         ...(focused ? T.inputFocus : {}),
@@ -23,6 +23,7 @@ function FormInput({ label, type = "text", name, placeholder, value, onChange, e
         <div style={{ marginBottom: 16 }}>
             <label style={T.label}>{label}</label>
             <input 
+                autoComplete={autoComplete}
                 type={type} 
                 name={name} 
                 placeholder={placeholder} 
@@ -126,6 +127,7 @@ function Login() {
                                 label="Username" 
                                 name="username" 
                                 placeholder="johndoe" 
+                                autoComplete="username"
                                 value={formData.username} 
                                 onChange={handleChange}
                                 onFocus={() => setFocusedField('username')}
@@ -133,6 +135,7 @@ function Login() {
                                 focused={focusedField === 'username'}
                             />
                             <FormInput 
+                                autoComplete="current-password"
                                 label="Password" 
                                 name="password" 
                                 type="password"
