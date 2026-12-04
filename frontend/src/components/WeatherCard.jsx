@@ -235,7 +235,7 @@ export default function WeatherCard({
                                     <div style={{ fontSize: 11, ...T.textSec }}>Speed</div>
                                 </div>
                                 <div style={{ fontSize: 20, fontWeight: 700, ...T.blueText }}>{weather.windSpeed} 
-                                    <span style={{ fontSize: 13, fontWeight: 400 }}>mph</span>
+                                    <span style={{ fontSize: 13, fontWeight: 400 }}> mph</span>
                                 </div>
                             </div>
 

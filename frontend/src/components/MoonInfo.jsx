@@ -10,7 +10,7 @@ const T = {
 
 const formatTime = (time) => {
     if (!time) return '—';
-    return new Date(time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return new Date(time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 };
 
 const getMoonPhase = (phase) => {
