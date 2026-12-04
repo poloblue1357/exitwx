@@ -58,7 +58,7 @@ const DIRECTIONS = [
 
 function toDirection(code) {
     const i = DIRECTIONS.indexOf(code);
-    return i === -1 ? code : DIRECTIONS[(i + 8) % 16];
+    return i === -1 ? code : DIRECTIONS[i];
 }
 
 function displayGust(windGusts, windSpeed) {
