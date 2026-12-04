@@ -56,3 +56,24 @@ export const loginUser = async (credentials) => {
     }
 }
 
+export const getCurrentUser = async (userId) => {
+    const API_URL = getAPIUrl()
+    const url = `${API_URL}/api/auth/me/${userId}`
+
+    try {
+        const response = await fetch(url)
+        const data = await response.json()
+
+        if(!response.ok) {
+            const err = new Error(data.error || 'Failed to fetch current user')
+            err.status = response.status
+            throw err
+        }
+
+        return data.user 
+    } catch (error) {
+        console.error('Fetch current user error:', error)
+        throw error
+    }
+}
+

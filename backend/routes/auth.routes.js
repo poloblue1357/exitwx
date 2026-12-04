@@ -135,4 +135,30 @@ router.post("/login", async (req, res) => {
     }
 });
 
+// GET current user by ID (refreshes status/profile on page reload)
+router.get("/me/:id", async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id);
+
+        if (!user) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        res.status(200).json({
+            success: true,
+            user: {
+                id: user._id,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                email: user.email,
+                username: user.username,
+                status: user.status
+            }
+        });
+    } catch (error) {
+        console.error("Fetch current user error:", error);
+        res.status(500).json({ error: "Failed to fetch user" });
+    }
+});
+
 export default router;
