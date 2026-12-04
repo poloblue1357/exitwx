@@ -15,13 +15,15 @@ const T = {
 function Exits() {
     const [activeTab, setActiveTab] = useState('search')
     const { user } = useContext(AuthContext)
+    const isApproved = user && (user.status === 'user' || user.status === 'admin')
+    const isLoggedIn = !!user
    
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500">
             <Header title="Dropzones & Exits" showBackButton={false} />
            
             <div className="flex-1 p-4 pb-20 max-w-md mx-auto w-full">
-                {user && (
+                {isLoggedIn && (
                     <div style={T.tabBar}>
                         {["search", "submit"].map(tab => (
                             <button
@@ -39,10 +41,17 @@ function Exits() {
                     </div>
                 )}
                 
-                {activeTab === 'search' ? (
+                {!isLoggedIn ? (
                     <ExitSearch />
+                ) : activeTab === 'search' ? (
+                    <ExitSearch />
+                ) : isApproved ? (
+                    <ExitSubmit />
                 ) : (
-                    user && <ExitSubmit />
+                    <div style={{ background: 'rgba(255,193,7,0.15)', border: '1.5px solid rgba(255,193,7,0.4)', color: '#FFD60A', padding: '20px', borderRadius: 14, textAlign: 'center' }}>
+                        <p style={{ fontSize: 16, fontWeight: 600, margin: '0 0 8px 0' }}>Waiting on Admin Approval</p>
+                        <p style={{ fontSize: 14, margin: 0, opacity: 0.9 }}>Your account is pending approval. You'll be able to submit locations once an admin approves your account.</p>
+                    </div>
                 )}
             </div>
            

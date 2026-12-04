@@ -28,6 +28,11 @@ const userSchema = new mongoose.Schema({
     referredBy: {
         type: String,
         default: null
+    },
+    status: {
+        type: String,
+        enum: ['pending', 'user', 'admin'],
+        default: 'pending'
     }
 }, { timestamps: true });
 

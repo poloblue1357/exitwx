@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { Search, Heart, Wind, LogIn } from 'lucide-react';
+import { useContext } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ParachuteIcon from '../assets/parachute-parachutist-svgrepo-com.svg';
+import { AuthContext } from '../context/AuthContext';
 
 function Home() {
+    const { user } = useContext(AuthContext);
     return (
         <div className="h-screen flex flex-col bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500">
             <Header title="ExitWx" subtitle="Wind & Weather for Jumpers" />
@@ -75,13 +78,15 @@ function Home() {
                     </div>
 
                     {/* Login - fixed gap under Favorites (mt-8 tighter, mt-12 looser) */}
-                    <Link
-                        to="/login"
-                        className="mt-10 flex items-center justify-center gap-2 text-lg font-medium text-white/80 hover:underline"
-                    >
-                        Login / Register
-                        <LogIn size={20} />
-                    </Link>
+                    {!user && (
+                        <Link
+                            to="/login"
+                            className="mt-10 flex items-center justify-center gap-2 text-lg font-medium text-white/80 hover:underline"
+                        >
+                            Login / Register
+                            <LogIn size={20} />
+                        </Link>
+                    )}
                 </div>
 
                 {/* Bottom spacer - takes 1 part of the leftover space */}

@@ -1,5 +1,6 @@
 import express from "express"
 import Exit from "../models/exit.model.js"
+import User from "../models/user.model.js"
 import axios from 'axios'
 import { getWeatherByCoords } from "../helpers/weather.helper.js"
 import { Location, validateData } from "../validation/validation.js"
@@ -29,6 +30,22 @@ router.post("/", validateData(Location), async (req, res) => {
     // Check if user is authenticated
     if (!req.body.userId) {
         return res.status(401).json({ error: "Authentication required to submit locations" });
+    }
+
+    // Check if user is approved to submit
+    try {
+        const user = await User.findById(req.body.userId);
+        if (!user) {
+            return res.status(401).json({ error: "User not found" });
+        }
+        if (user.status === 'pending') {
+            return res.status(403).json({ error: "Your account is pending admin approval. You cannot submit locations yet." });
+        }
+        if (user.status !== 'user' && user.status !== 'admin') {
+            return res.status(403).json({ error: "Your account does not have permission to submit locations" });
+        }
+    } catch (err) {
+        return res.status(500).json({ error: "Error checking user status" });
     }
 
     // Block test account from submitting
